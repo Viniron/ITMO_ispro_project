@@ -1,0 +1,17 @@
+# сборка
+build/
+cmake-build-*/
+*.o
+*.obj
+*.exe
+*.out
+watermark
+
+# настройки IDE
+.vscode/
+.idea/
+*.swp
+
+# системные файлы
+.DS_Store
+Thumbs.db
