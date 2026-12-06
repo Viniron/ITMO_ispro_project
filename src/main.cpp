@@ -6,20 +6,36 @@
 #include <stdexcept>
 
 int main(int argc, char** argv) {
-    std::optional<Args> args_opt;
+    std::optional<Args> args; // Надо, чтобы перехватить исключение, которое бросает конструктор
     try {
-        args_opt.emplace(argc, argv);
+        args.emplace(argc, argv); // Настоящий вызов конструктора
     } catch (const std::invalid_argument& e) {
-        std::cerr << "Failed to parse arguments: " << e.what() << "\n";
+        std::cerr << "Failed to parse: " << e.what() << "\n";
         std::cerr << "Usage: ./bmpwatermark <source> <watermark> <output>\n";
         return 1;
     } catch (const std::runtime_error& e) {
         std::cerr << "Error: " << e.what() << "\n";
         return 1;
     }
-    const Args args = args_opt.value();
 
-    std::cout << args.source_img() << " " << args.watermark() << " " << args.output_img() << "\n";
+    BmpImage source, watermark;
+    bool ok = source.load(args->source_img());
+    if (!ok) {
+        return 1;  // BmpImage.load() сам пишет сообщение об ошибке
+    }
+    ok = watermark.load(args->watermark());
+    if (!ok) {
+        return 1;
+    }
 
-    return 0;
+    BmpImage result;
+    try {
+        result = apply_watermark(source, watermark);
+    } catch (const std::invalid_argument& e) {
+        std::cerr << "Failed to apply the watermark: " << e.what() << "\n";
+        return 1;
+    }
+
+    ok = result.save(args->output_img()); // BmpImage.load() сам пишет сообщение об ошибке
+    return ok;
 }
