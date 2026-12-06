@@ -1,4 +1,5 @@
 #include "watermark.h"
+#include "bmp_image.h"
 
 #include <algorithm>
 #include <cmath>

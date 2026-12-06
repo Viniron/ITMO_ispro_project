@@ -1,0 +1,27 @@
+name: Build and test
+
+on:
+  push: 
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Configure
+        run: cmake -B build -DCMAKE_BUILD_TYPE=Release
+
+      - name: Build
+        run: cmake --build build
+
+      - name: Test watermark
+        run: ./build/tests/test_watermark
+
+      - name: Test CLI
+        run: python3 tests/test_cli.py build/src/bmpwatermark

@@ -1,0 +1,3 @@
+add_executable(test_watermark test_watermark.cpp)
+
+target_link_libraries(test_watermark PRIVATE watermark)
