@@ -24,4 +24,4 @@ jobs:
         run: ./build/tests/test_watermark
 
       - name: Test CLI
-        run: python3 tests/test_cli.py build/src/watermarkbmp
+        run: python3 tests/test_cli.py build/src/bmpwatermark
