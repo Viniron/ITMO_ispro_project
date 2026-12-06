@@ -37,5 +37,5 @@ int main(int argc, char** argv) {
     }
 
     ok = result.save(args->output_img()); // BmpImage.load() сам пишет сообщение об ошибке
-    return ok;
+    return !ok;
 }
